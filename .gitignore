@@ -1,0 +1,7 @@
+# local tooling and test outputs (the zips hold game files: never commit or share them)
+.claude/
+__pycache__/
+*.log
+node_modules/
+test/out*/
+*.zip

@@ -1,0 +1,14 @@
+{
+  "title": "2014 FIFA World Cup Brazil",
+  "package": "brazuca-nx",
+  "nro": "brazuca-nx.nro",
+  "skip": [
+    "\\$SystemUpdate/.*",
+    "\\$TitleUpdate/.*",
+    "achievements/.*",
+    "AvatarAssetPack",
+    "nxeart"
+  ],
+  "update": "update",
+  "saves": "renut/B13EBABEBABEBABE/454109D4/00000001"
+}

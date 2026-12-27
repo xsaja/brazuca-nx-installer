@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2014 FIFA World Cup Brazil on your Switch: brazuca-nx installer</title>
+<meta name="description" content="Makes the Nintendo Switch package of brazuca-nx from your own copy of 2014 FIFA World Cup Brazil, in your browser.">
+<meta name="theme-color" content="#03160e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2014 FIFA World Cup Brazil on your Switch: brazuca-nx installer">
+<meta property="og:description" content="Bring your copy of the game and this page makes the zip for your microSD card. Your files never leave your device.">
+<meta property="og:url" content="https://xsaja.github.io/brazuca-nx-installer/">
+<meta property="og:image" content="https://xsaja.github.io/brazuca-nx-installer/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/ball.svg">
+<!-- ?v=: a browser that kept the last release's files (GitHub Pages allows 10 minutes) must not mix them with this page -->
+<link rel="stylesheet" href="style.css?v=1.0.0j">
+<!-- the page's texts come with its scripts: fetched at once, not one after another -->
+<link rel="modulepreload" href="./app.js?v=1.0.0c">
+<link rel="modulepreload" href="./texts.js?v=1.0.0c">
+<link rel="modulepreload" href="./lib/xiso.js">
+<link rel="modulepreload" href="./lib/game_check.js">
+<link rel="modulepreload" href="./lib/update.js">
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-semibold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-franklin.woff2" crossorigin>
+</head>
+<body>
+<noscript><p class="wrap">This page needs JavaScript: it makes the zip in your browser.</p></noscript>
+<!-- The texts are in texts.js (data-t: the key), the installing in app.js, the confetti in look.js. -->
+<nav class="langs" aria-label="Language"><div class="wrap" id="langs"><a class="repo" href="https://github.com/xsaja/brazuca-nx"><svg viewBox="0 0 16 16" width="1.25em" height="1.25em" fill="currentColor" aria-hidden="true"><path id="gh" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><select id="langSel" aria-label="Language"></select></div></nav>
+
+<div class="stage">
+<div class="jungle" aria-hidden="true"><b class="team"></b><b class="streaks"></b><i></i><i class="r"></i></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="wrap">
+  <!-- the header is the match's caption, as the game's broadcast shows it before kick-off, with the cup at its middle -->
+  <h1 class="caption" data-ta="h1" role="heading" aria-level="1">
+    <span class="bar"><i class="ball br"></i><span class="who">2014 FIFA World Cup Brazil</span><img class="cup" src="img/cup.webp" width="212" height="556" alt=""><span class="who away">Nintendo Switch</span><i class="ball nx"></i></span>
+    <span class="under"><span data-t="top"></span> <b>brazuca-nx</b></span>
+  </h1>
+  <p class="lead" data-t="lead"></p>
+</header>
+
+<main>
+  <div class="wrap pick" role="tablist" id="make">
+    <button type="button" role="tab" id="tabI" aria-controls="pI" data-pick="install"><b data-t="install"></b><small data-t="tabI"></small></button>
+    <button type="button" role="tab" id="tabU" aria-controls="pU" data-pick="update"><b data-t="update"></b><small data-t="tabU"></small></button>
+  </div>
+  <div class="wrap make">
+    <div>
+      <div class="panel" role="tabpanel" id="pI" aria-labelledby="tabI" data-mode="install">
+        <p data-t="installP"></p>
+        <div class="step"><h3 data-t="game"></h3><p><span data-t="gameP"></span><span class="folder" data-t="gameP2"></span>.</p>
+          <div class="row"><input type="file" id="iso" accept=".iso"><label class="btn" for="iso" data-t="bIso"></label><input type="file" id="folder" class="folder" webkitdirectory><label class="btn folder" for="folder" data-t="bFolder"></label></div><p class="told" id="told" role="status" hidden></p></div>
+        <div class="step"><h3 data-t="up"></h3><p data-t="upP"></p>
+          <div class="row"><input type="file" id="tu" multiple><label class="btn" for="tu" data-t="bUp"></label></div><p class="told" id="toldUp" role="status" hidden></p></div>
+        <div class="step"><h3 data-t="dlc"></h3><p data-t="dlcP"></p>
+          <div class="row"><input type="file" id="dlcI" data-dlc multiple><label class="btn" for="dlcI" data-t="bDlc"></label><button type="button" class="btn" data-nodlc hidden data-t="bNoDlc"></button></div><p class="told" data-tolddlc role="status" hidden></p></div>
+        <div class="step"><button class="btn go" data-go disabled data-t="bZip"></button><div class="work" hidden></div></div>
+      </div>
+      <div class="panel" role="tabpanel" id="pU" aria-labelledby="tabU" data-mode="update" hidden>
+        <p data-t="updateP"></p>
+        <div class="step"><h3 data-t="dlc"></h3><p data-t="dlcP"></p>
+          <div class="row"><input type="file" id="dlcU" data-dlc multiple><label class="btn" for="dlcU" data-t="bDlc"></label><button type="button" class="btn" data-nodlc hidden data-t="bNoDlc"></button></div><p class="told" data-tolddlc role="status" hidden></p></div>
+        <div class="step"><button class="btn go" data-go data-t="bUpd"></button><div class="work" hidden></div></div>
+      </div>
+    </div>
+    <aside class="card" data-ta="card">
+      <span class="label" data-t="lGame"></span><div class="value" id="vGame"></div>
+      <span class="label" data-t="lUp"></span><div class="value" id="vUp"></div>
+      <span class="label">DLC</span><div class="value" id="vDlc"></div>
+      <span class="label" data-t="lZip"></span><div class="value" id="vZip"></div>
+      <span class="label" data-t="lRep"></span><ul id="report" aria-live="polite"></ul>
+    </aside>
+  </div>
+
+  <section class="band pitch" id="sd"><div class="wrap">
+    <div class="two flush">
+      <h2 data-t="sdH"></h2>
+      <ol class="steps"><li><div><h3 data-t="sd1"></h3><p data-only="install" data-t="sd1p"></p><p data-only="update" data-t="sd1u"></p></div></li><li data-only="install"><div><h3 data-t="sd2"></h3><p data-t="sd2p"></p></div></li><li data-only="install"><div><h3 data-t="sd3"></h3><p data-t="sd3p"></p></div></li><li data-only="update"><div><h3 data-t="sd2u"></h3><p data-t="sd2up"></p></div></li></ol>
+      <div class="path"><span>microSD / switch / <b>brazuca-nx</b></span></div>
+      <div class="board">
+        <div class="frame">
+          <dl class="files">
+            <div class="port"><dt>brazuca-nx.nro</dt><dd data-t="fNro"></dd></div>
+            <div><dt>game_root/</dt><dd data-t="fGame"></dd></div>
+            <div><dt>update/</dt><dd data-t="fUp"></dd></div>
+            <div><dt>deko3d_shaders.bin</dt><dd data-t="fSh"></dd></div>
+            <div><dt>deko3d_shaders.bin.idx</dt><dd data-t="fSh"></dd></div>
+            <div><dt>pipeline_list.bin</dt><dd data-t="fSh"></dd></div>
+            <div><dt>LICENSES.txt</dt><dd data-t="fLic"></dd></div>
+            <div class="later"><dt>brazuca.toml</dt><dd data-t="fToml"></dd></div>
+            <div class="later"><dt>renut/</dt><dd data-t="fSave"></dd></div>
+            <div class="later"><dt>logs/</dt><dd data-t="fLogs"></dd></div>
+          </dl></div>
+        <p class="soft" data-t="fNote"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band night" id="sphaira"><div class="wrap">
+    <h2 data-t="spH"></h2>
+    <p class="lead" data-t="spP"></p>
+    <div class="two mid">
+      <ol class="steps"><li><p data-t="sp1"></p></li><li><p data-t="sp2"></p></li><li><p data-t="sp3"></p></li></ol>
+      <div class="sph" aria-hidden="true">
+        <div class="top"><span>Homebrew</span><span data-t="uOpt"></span></div>
+        <div class="list"><div class="apps"><i></i><div class="app"><span class="ico"></span><div><b>2014 FIFA World Cup Brazil</b><b>xsaja</b><b data-version></b></div></div><i></i></div>
+          <ul><li data-t="uCustom"></li><li class="sel" data-t="uInst"></li><li data-t="uMount"></li><li data-t="uHide"></li><li data-t="uDel"></li></ul></div>
+        <div class="keys"><span><kbd>B</kbd><span data-t="uBack"></span></span><span><kbd>A</kbd><span data-t="uOk"></span></span></div>
+      </div>
+    </div>
+    <div class="two mid">
+      <ol class="steps" start="4" style="counter-reset: n 3"><li><p data-t="sp4"></p></li><li><p data-t="sp5"></p></li></ol>
+      <div class="sph" aria-hidden="true">
+        <div class="top"><span data-t="xNew"></span></div>
+        <div class="form"><div class="side"><small data-t="xTitle"></small>2014 FIFA World Cup Brazil<span class="ico"></span></div>
+          <dl><div><dt data-t="uProf"></dt><dd><i class="off"></i></dd></div>
+            <div class="key"><dt data-t="xAddr"></dt><dd data-t="x39"></dd></div>
+            <div class="key"><dt data-t="xCores"></dt><dd data-t="x4"></dd></div>
+            <div><dt data-t="uShot"></dt><dd><i class="on"></i></dd></div>
+            <div><dt data-t="uVid"></dt><dd><i class="on"></i></dd></div>
+            <div class="sel" data-t="xMake"></div></dl></div>
+        <div class="keys"><span><kbd>B</kbd><span data-t="uBack"></span></span><span><kbd>A</kbd><span data-t="uOk"></span></span></div>
+      </div>
+    </div>
+    <div class="two why"><div><h3 data-t="w1"></h3><p data-t="w1p"></p></div><div><h3 data-t="w2"></h3><p data-t="w2p"></p></div></div>
+  </div></section>
+
+  <section class="band paper" id="faq"><div class="wrap faq"><h2 data-t="faqH"></h2><div id="qa"></div></div></section>
+
+  <section class="band open"><div class="wrap">
+    <div><h2 data-t="osH"></h2><div class="row"><a class="btn" href="https://github.com/xsaja/brazuca-nx"><svg viewBox="0 0 16 16" width="1.25em" height="1.25em" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-t="osB1"></span></a><a class="btn" href="https://github.com/xsaja/brazuca-nx/tree/main/docs" data-t="osB2"></a></div><p class="made" data-t="foot"></p></div>
+    <div class="txt"><p data-t="os1"></p><p data-t="os2"></p><p data-t="os3"></p></div>
+  </div></section>
+</main>
+</div>
+
+<script type="module" src="./app.js?v=1.0.0c"></script>
+<script type="module" src="./look.js?v=1.0.0b"></script>
+</body>
+</html>
