@@ -40,7 +40,7 @@ They hold the same program: with its own update, each becomes the same code, whi
 ## Making a release
 
 ```bash
-node tools/make_release.mjs --port=<brazuca-nx> --nro=<the NRO> --version=1.0.0 \
+node tools/make_release.mjs --port=<brazuca-nx> --nro=<the NRO> --version=1.0.1 \
   --licenses=<brazuca-nx>/docs/licenses/package-licenses.txt \
   --ready=<deko3d_shaders.bin> --ready=<deko3d_shaders.bin.idx> --ready=<pipeline_list.bin> \
   --update=<a zip of the four title updates> \
