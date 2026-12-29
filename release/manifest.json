@@ -1,12 +1,12 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "files": [
   {
    "path": "brazuca-nx.nro",
    "source": "brazuca-nx.nro.gz",
    "gzip": true,
-   "sha256": "17414a38765c3e25363956ddb434af3cab9d706cd280ff5783f71fb6200fd903",
-   "unpacked_sha256": "ab7ae2e0b2a43b12ba6ff7372e1f59bf72fb90cdb8fd67de716d1746737c8245"
+   "sha256": "6017de62f198a651bf2163849a29a2133b1d4dd2f7938b104e1be68d091318b1",
+   "unpacked_sha256": "ea6c359914ecfce7c1303605cc250d467f54c997bcb6695309512529c7aa6195"
   },
   {
    "path": "deko3d_shaders.bin",
